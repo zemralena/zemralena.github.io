@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://zemralena.github.io/">
 <link rel="icon" href="assets/favicon.svg?v=20260926-2" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/home-rebuild.css?v=20260927-88">
-  <link rel="stylesheet" href="assets/css/home-distill.css?v=20261220-2">
+  <link rel="stylesheet" href="assets/css/home-distill.css?v=20261220-3">
   <link rel="stylesheet" href="assets/css/home-mobile.css?v=20260927-5" media="(max-width:760px)">
   <link rel="stylesheet" href="assets/css/portfolio.css?v=20261220-1">
 </head>
@@ -30,12 +30,12 @@
     </div>
     <div class="featured-stage" data-active-project="0">
       <div class="featured-images" aria-hidden="true">
-        <div class="featured-media featured-media--waccamaw is-active" data-project="0"></div>
-        <div class="featured-media featured-media--art" data-project="1"><img src="assets/work/loreal/prouder.webp" alt=""></div>
-        <div class="featured-media featured-media--video featured-media--tedx" data-project="2"><video muted loop playsinline preload="metadata" poster="assets/video/tedx-x-landscape.jpg"><source src="assets/video/zeitgeist-landscape.mp4" type="video/mp4"></video></div>
+        <div class="featured-media featured-logo featured-logo--waccamaw is-active" data-project="0"><picture><source media="(max-width:760px)" srcset="assets/logos/waccamaw-mark.png"><img src="assets/logos/waccamaw.png" alt=""></picture></div>
+        <div class="featured-media featured-logo featured-logo--loreal" data-project="1"><img src="assets/logos/loreal-groupe.svg" alt=""></div>
+        <div class="featured-media featured-logo featured-logo--tedx" data-project="2"><img src="assets/logos/tedx.png" alt=""></div>
         <div class="featured-media featured-media--video" data-project="3"><video muted loop playsinline preload="metadata" poster="assets/video/pipeline-film.jpg"><source src="assets/video/pipeline-film.mp4" type="video/mp4"></video></div>
         <div class="featured-media featured-media--athletics" data-project="4"><img src="assets/logos/psu-athletics.svg" alt=""></div>
-        <div class="featured-media featured-media--evolve" data-project="5"><span aria-hidden="true">e.</span></div>
+        <div class="featured-media featured-logo featured-logo--evolve" data-project="5"><img src="assets/logos/evolve.svg" alt=""></div>
       </div>
       <div class="featured-shade"></div>
       <div class="featured-links">
@@ -45,6 +45,11 @@
         <a data-project="3" href="work/pipeline.html">PIPELINE</a>
         <a data-project="4" href="work/athletics.html">Penn State Athletics</a>
         <a data-project="5" href="work/evolve.html">Evolve Studio</a>
+      </div>
+      <div class="brand-controls" role="group" aria-label="Featured work previews" hidden>
+        <button type="button" data-step="-1" aria-label="Previous preview">←</button>
+        <span aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-step="1" aria-label="Next preview">→</button>
       </div>
     </div>
   </section>
@@ -155,6 +160,6 @@
   </footer>
 </main>
 
-<script src="assets/js/home-rebuild.js?v=20261220-1" defer></script>
+<script src="assets/js/home-rebuild.js?v=20261220-2" defer></script>
 </body>
 </html>

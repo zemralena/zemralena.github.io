@@ -25,7 +25,12 @@
   if (stage) {
     const links = [...stage.querySelectorAll('.featured-links a')];
     const images = [...stage.querySelectorAll('.featured-media')];
+    const controls = stage.querySelector('.brand-controls');
+    const indicator = controls.querySelector('span');
+    const number = value => String(value).padStart(2, '0');
     const activate = (index) => {
+      indicator.textContent = number(index + 1) + ' / ' + number(links.length);
+      indicator.setAttribute('aria-label', links[index].textContent);
       stage.dataset.activeProject = String(index);
       links.forEach((link, itemIndex) => link.classList.toggle('is-active', itemIndex === index));
       images.forEach((image, itemIndex) => {
@@ -41,7 +46,9 @@
       });
     };
     links.forEach((link, index) => {
-      link.addEventListener('pointerenter', () => activate(index));
+      link.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'touch' && !link.classList.contains('is-active')) activate(index);
+      });
       link.addEventListener('focus', () => activate(index));
     });
     if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
@@ -57,6 +64,13 @@
         stage.style.setProperty('--stage-y', '0px');
       });
     }
+    controls.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        const next = Number(stage.dataset.activeProject) + Number(button.dataset.step);
+        activate((next + links.length) % links.length);
+      });
+    });
+    controls.hidden = false;
     activate(0);
   }
 

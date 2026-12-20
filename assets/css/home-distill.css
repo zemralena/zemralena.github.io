@@ -282,32 +282,61 @@ body,
   }
 }
 
-/* Let all six projects fit when the longer names wrap. */
-.featured-stage{aspect-ratio:auto}
-.featured-media--waccamaw{
-  background:linear-gradient(115deg,#19334a,#367f9d);
+/* Feature the active brand behind the entire project list. */
+.featured-stage{aspect-ratio:auto;overflow:clip;background:#002137}
+.featured-stage .featured-links{padding-block:clamp(36px,4.5vw,78px)}
+.featured-stage .featured-shade{background:rgba(0,12,25,.37)}
+.featured-stage .featured-links a{text-shadow:0 2px 16px rgba(0,15,29,.3)}
+.featured-images .featured-logo{
+  display:grid;
+  place-items:center;
+  background:var(--project-background);
 }
-.featured-stage .featured-links{
-  padding-top:clamp(108px,11vw,144px);
+.featured-logo--waccamaw{--project-background:linear-gradient(115deg,#19334a,#367f9d)}
+.featured-logo--loreal{--project-background:#151418}
+.featured-logo--tedx{--project-background:#140e13}
+.featured-logo--evolve{--project-background:linear-gradient(125deg,#1d525b,#598588)}
+.featured-logo picture{display:contents}
+.featured-images .featured-logo img{
+  position:static!important;
+  width:var(--logo-width,91%)!important;
+  height:auto!important;
+  max-height:93%;
+  object-fit:contain!important;
+  opacity:var(--logo-opacity,.52)!important;
+  transform:none!important;
 }
-#waccamaw{position:relative}
-#waccamaw::before{
-  content:"";
-  position:absolute;
-  inset-inline:0;
-  bottom:calc(100% + clamp(24px,2.4vw,38px));
-  margin:auto;
-  width:min(84%,clamp(244px,30vw,376px));
-  aspect-ratio:1862 / 340;
-  background:url("../logos/waccamaw.png") center / contain no-repeat;
-  filter:brightness(0) invert(1);
-  pointer-events:none;
-  opacity:0;
-  transition:opacity .35s ease;
+.featured-logo--waccamaw img{filter:brightness(0) invert(1)}
+.featured-logo--waccamaw{--logo-width:92%;--logo-opacity:.51}
+.featured-logo--loreal{--logo-width:86%;--logo-opacity:.58}
+.featured-logo--tedx{--logo-width:86%;--logo-opacity:1}
+.featured-logo--evolve{--logo-width:104%;--logo-opacity:.65}
+.featured-stage .featured-images .featured-media.is-active{transform:translate3d(var(--stage-x),var(--stage-y),0) scale(1.035)}
+.featured-stage[data-active-project="2"] .featured-shade{background:rgba(12,0,0,.19)}
+.featured-stage[data-active-project="4"] .featured-shade{background:rgba(0,23,45,.61)}
+.featured-stage .featured-shade{transition:background .35s ease}
+.brand-controls{display:none}
+@media(hover:none),(max-width:760px){
+  .featured-stage .featured-links{padding:36px 16px 72px}
+  .brand-controls:not([hidden]){
+    position:absolute;inset:auto 0 12px;z-index:3;
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    color:var(--cream-surface);font-size:13px;font-weight:700;
+    font-variant-numeric:tabular-nums;letter-spacing:.06em;
+  }
+  .brand-controls button{
+    background:none;border:0;color:inherit;cursor:pointer;
+    font-size:26px;line-height:1;width:48px;height:48px;padding:0;
+  }
+  .brand-controls button:focus-visible{outline:2px solid currentColor}
 }
-#waccamaw.is-active::before{opacity:1}
+@media(max-width:760px){
+  .featured-logo--waccamaw{--logo-width:88%;--logo-opacity:.48}
+  .featured-stage .featured-images .featured-media.is-active{transform:scale(1.025)}
+  .featured-logo--waccamaw img{margin-bottom:36px}
+}
 @media(prefers-reduced-motion:reduce){
-  #waccamaw::before{transition:none}
+  .featured-stage .featured-shade,.featured-stage .featured-images .featured-media{transition:none}
 }
 .featured-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(min-width:761px){
