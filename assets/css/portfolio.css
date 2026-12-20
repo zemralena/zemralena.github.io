@@ -1,0 +1,64 @@
+/* Portfolio navigation and skill examples */
+.hero-meta{grid-template-columns:auto 1fr}
+.section-label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.section-label nav{display:flex;align-items:center;gap:clamp(14px,3vw,46px)}
+.section-label nav a,.skill-link,.back-top{
+  display:inline-block;color:inherit;font-size:clamp(15px,1.4vw,21px);font-weight:700;
+  line-height:1.25;letter-spacing:0;text-decoration:none;padding:10px 0;
+}
+.section-label nav a:hover,.back-top:hover,.skill-link{text-decoration:underline;text-underline-offset:.22em}
+.skill-link{font-size:16px;align-self:flex-start}
+.skill-link span{display:inline-block;transition:transform .2s ease}
+.skill-link:hover span{transform:translateX(4px)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.fact-panel--butter figure img{object-position:50% 94%}
+.capabilities-grid .capability-title h3{
+  margin:0;color:inherit;font:inherit;font-size:clamp(36px,4.7vw,68px);
+  font-weight:800;line-height:1;letter-spacing:-.05em;text-wrap:balance;
+}
+.capabilities-grid .capability.capability--event{background:var(--cream-surface)!important;color:var(--cream-ink)!important}
+.capabilities-grid .capability.capability--ocean{background:#245d79!important}
+.capability--event .capability-media img{object-fit:cover;border-radius:12px}
+.capabilities-grid::after{display:none!important}
+@media(min-width:761px){
+  .hero{padding-bottom:0;min-height:auto}
+  .featured{padding-top:clamp(12px,1.7vw,28px)}
+  .about-intro{height:auto;overflow:visible;position:relative}
+  .about-pin{top:clamp(24px,12svh,130px);height:min(72svh,570px)}
+  .about-scroll{height:216svh}
+  .capabilities-grid .capability:nth-child(n){
+    --stack-top:18px;min-height:min(70svh,620px);scroll-margin-top:20px;
+  }
+  .capabilities-grid .capability:nth-child(2){--stack-top:24px}
+  .capabilities-grid .capability:nth-child(3){--stack-top:30px}
+  .capabilities-grid .capability:nth-child(4){--stack-top:36px}
+  .capabilities-grid .capability:nth-child(5){--stack-top:42px}
+  .capabilities-grid .capability:nth-child(6){--stack-top:48px;z-index:6}
+}
+@media(max-height:640px),(prefers-reduced-motion:reduce){
+  .capabilities-grid .capability:nth-child(n){position:relative!important;top:auto!important}
+}
+@media(max-width:760px){
+  .hero-meta p:last-child{font-size:clamp(11px,3.2vw,14px);text-wrap:balance}
+  .section-label{padding:0 6px}
+  .section-label h2,.section-label nav a{font-size:clamp(12px,3.65vw,16px)}
+  .fact-panel.fact-panel--butter{grid-template-rows:clamp(310px,100vw,530px) auto}
+  .fact-panel.fact-panel--butter figure{height:100%}
+  .capabilities-grid .capability-title h3{font-size:clamp(30px,8.2vw,38px)}
+  .skill-link{align-self:center;font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @view-transition{navigation:auto}
+  ::view-transition-group(root){animation-duration:.18s}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+@media(min-width:761px) and (prefers-reduced-motion:reduce){
+  .about-scroll,.about-pin,.fact-track{height:auto;position:relative;top:auto}
+  .fact-track{display:grid;transform:none!important;width:100%}
+  .about-pin .fact-panel:nth-child(n){width:100%;height:clamp(370px,50vw,540px)!important}
+}

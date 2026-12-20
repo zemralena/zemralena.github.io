@@ -1,4 +1,16 @@
 (() => {
+  const motionAllowed = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const playback = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && motionAllowed) target.play().catch(() => {});
+      else target.pause();
+    }
+  });
+  document.querySelectorAll('video[autoplay]').forEach(video => {
+    video.autoplay = false;
+    playback.observe(video);
+  });
+
   const photographySlides = [...document.querySelectorAll('.photography-rotation img')];
   if (photographySlides.length > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     let photographyIndex = 0;
@@ -21,8 +33,11 @@
         image.classList.toggle('is-active', active);
         const video = image.querySelector('video');
         if (!video) return;
-        if (active) video.play().catch(() => {});
-        else video.pause();
+        if (active) playback.observe(video);
+        else {
+          playback.unobserve(video);
+          video.pause();
+        }
       });
     };
     links.forEach((link, index) => {
@@ -45,28 +60,6 @@
     activate(0);
   }
 
-  const motionAllowed = !matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  const floatingContact = document.querySelector('.floating-contact');
-  const portfolioSection = document.querySelector('#capabilities');
-  if (floatingContact && portfolioSection) {
-    let contactFrame;
-    let portfolioWasCompleted = false;
-    const positionFloatingContact = () => {
-      cancelAnimationFrame(contactFrame);
-      contactFrame = requestAnimationFrame(() => {
-        const portfolioIsComplete = portfolioSection.getBoundingClientRect().bottom <= window.innerHeight;
-        if (portfolioIsComplete) portfolioWasCompleted = true;
-        const shouldShow = portfolioWasCompleted;
-        floatingContact.classList.toggle('is-visible', shouldShow);
-        floatingContact.setAttribute('aria-hidden', String(!shouldShow));
-        floatingContact.tabIndex = shouldShow ? 0 : -1;
-      });
-    };
-    positionFloatingContact();
-    window.addEventListener('scroll', positionFloatingContact, { passive: true });
-    window.addEventListener('resize', positionFloatingContact);
-  }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -81,68 +74,29 @@
   const aboutStory = document.querySelector('.about-scroll');
   const aboutPin = aboutStory?.querySelector('.about-pin');
   const factTrack = aboutStory?.querySelector('.fact-track');
-  if (aboutStory && factTrack && motionAllowed) {
-    let aboutFrame;
-    let factsWereCompleted = false;
-    let factsAreOptional = false;
-    let previousScrollY = window.scrollY;
-
-    const makeFactsOptional = () => {
-      const expandedHeight = aboutStory.offsetHeight;
-      aboutStory.classList.add('facts-are-optional');
-      factsAreOptional = true;
-      factTrack.style.transform = 'none';
-
-      const removedHeight = Math.max(0, expandedHeight - aboutStory.offsetHeight);
-      if (removedHeight && window.scrollY > aboutStory.offsetTop) window.scrollBy(0, -removedHeight);
-    };
-
+  if (aboutStory && aboutPin && factTrack && motionAllowed) {
+    let frame;
     const positionFacts = () => {
-      cancelAnimationFrame(aboutFrame);
-      aboutFrame = requestAnimationFrame(() => {
-        const currentScrollY = window.scrollY;
-        if (factsAreOptional) {
-          previousScrollY = currentScrollY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const styles = getComputedStyle(aboutPin);
+        if (styles.position !== 'sticky') {
+          factTrack.style.transform = '';
           return;
         }
-
-        const bounds = aboutStory.getBoundingClientRect();
-        const stickyTop = aboutPin ? parseFloat(getComputedStyle(aboutPin).top) || 0 : 0;
-        const scrollDistance = Math.max(1, aboutStory.offsetHeight - window.innerHeight);
-        const progress = Math.min(1, Math.max(0, (stickyTop - bounds.top) / scrollDistance));
-        const pinStyles = aboutPin ? getComputedStyle(aboutPin) : null;
-        const pinPadding = pinStyles
-          ? (parseFloat(pinStyles.paddingLeft) || 0) + (parseFloat(pinStyles.paddingRight) || 0)
-          : 0;
-        const visibleWidth = aboutPin ? aboutPin.clientWidth - pinPadding : aboutStory.clientWidth;
-        const travel = Math.max(0, factTrack.scrollWidth - visibleWidth);
+        const distance = Math.max(1, aboutStory.offsetHeight - aboutPin.offsetHeight);
+        const offset = parseFloat(styles.top) - aboutStory.getBoundingClientRect().top;
+        const progress = Math.min(1, Math.max(0, offset / distance));
+        const width = aboutPin.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+        const travel = Math.max(0, factTrack.scrollWidth - width);
         factTrack.style.transform = `translate3d(${-progress * travel}px,0,0)`;
-
-        if (window.innerWidth > 760 && progress >= .995) factsWereCompleted = true;
-        if (factsWereCompleted && currentScrollY < previousScrollY - 1) makeFactsOptional();
-        previousScrollY = currentScrollY;
       });
     };
     positionFacts();
     window.addEventListener('scroll', positionFacts, { passive: true });
     window.addEventListener('resize', positionFacts);
-  }
-
-  const aboutReleaseSection = document.querySelector('.about');
-  const capabilitiesReleaseSection = document.querySelector('.capabilities');
-  if (aboutReleaseSection && capabilitiesReleaseSection) {
-    let introFrame;
-    const releaseAboutIntro = () => {
-      cancelAnimationFrame(introFrame);
-      introFrame = requestAnimationFrame(() => {
-        const capabilitiesTop = capabilitiesReleaseSection.getBoundingClientRect().top;
-        const releasePoint = window.innerHeight - 80;
-        aboutReleaseSection.classList.toggle('about-is-complete', capabilitiesTop <= releasePoint);
-      });
-    };
-    releaseAboutIntro();
-    window.addEventListener('scroll', releaseAboutIntro, { passive: true });
-    window.addEventListener('resize', releaseAboutIntro);
+    new ResizeObserver(positionFacts).observe(aboutPin);
   }
 
   const counters = [...document.querySelectorAll('[data-count]')];
@@ -190,7 +144,7 @@
   }
 
   const brandBook = document.querySelector('.brand-book-flip');
-  if (brandBook) {
+  if (brandBook && motionAllowed) {
     const pageImage = brandBook.querySelector('img');
     const pageCounter = brandBook.querySelector('span');
     let currentPage = 1;
