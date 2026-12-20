@@ -86,31 +86,44 @@
   document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
 
   const aboutStory = document.querySelector('.about-scroll');
-  const aboutPin = aboutStory?.querySelector('.about-pin');
-  const factTrack = aboutStory?.querySelector('.fact-track');
-  if (aboutStory && aboutPin && factTrack && motionAllowed) {
-    let frame;
+  const pinnedFrame = aboutStory?.querySelector('.about-frame');
+  const cards = aboutStory?.querySelector('.about-pin');
+  const factTrack = cards?.querySelector('.fact-track');
+  if (aboutStory && pinnedFrame && cards && factTrack) {
+    let frame, travel = 0, distance = 0, stickyTop = 0;
     const positionFacts = () => {
-      if (frame) return;
+      if (frame || !distance) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const styles = getComputedStyle(aboutPin);
-        if (styles.position !== 'sticky') {
-          factTrack.style.transform = '';
-          return;
-        }
-        const distance = Math.max(1, aboutStory.offsetHeight - aboutPin.offsetHeight);
-        const offset = parseFloat(styles.top) - aboutStory.getBoundingClientRect().top;
-        const progress = Math.min(1, Math.max(0, offset / distance));
-        const width = aboutPin.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
-        const travel = Math.max(0, factTrack.scrollWidth - width);
+        if (!distance) return;
+        const offset = stickyTop - aboutStory.getBoundingClientRect().top;
+        // Give the first and last facts a short pause inside the pinned frame.
+        const progress = Math.min(1, Math.max(0, (offset / distance - .05) / .9));
         factTrack.style.transform = `translate3d(${-progress * travel}px,0,0)`;
       });
     };
-    positionFacts();
+    const measureFacts = () => {
+      const styles = getComputedStyle(pinnedFrame);
+      if (styles.position !== 'sticky') {
+        distance = 0;
+        factTrack.style.transform = '';
+        aboutStory.style.removeProperty('--about-distance');
+        return;
+      }
+      stickyTop = parseFloat(styles.top);
+      const padding = getComputedStyle(cards);
+      const width = cards.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight);
+      travel = Math.max(0, factTrack.scrollWidth - width);
+      distance = Math.round(travel * .78);
+      aboutStory.style.setProperty('--about-distance', distance + 'px');
+      positionFacts();
+    };
+    const sizes = new ResizeObserver(measureFacts);
+    sizes.observe(pinnedFrame);
+    sizes.observe(factTrack);
+    window.addEventListener('resize', measureFacts);
     window.addEventListener('scroll', positionFacts, { passive: true });
-    window.addEventListener('resize', positionFacts);
-    new ResizeObserver(positionFacts).observe(aboutPin);
+    measureFacts();
   }
 
   const counters = [...document.querySelectorAll('[data-count]')];
