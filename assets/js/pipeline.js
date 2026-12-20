@@ -12,7 +12,7 @@
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
   function setPage(index) {
-    if (index === active && pages[index].classList.contains('is-active')) return;
+    if (index === active) return;
     active = index;
     pages.forEach((page, pageIndex) => {
       const current = pageIndex === index;
@@ -42,7 +42,7 @@
     const guided = !reducedMotion.matches && innerHeight >= 520;
     takeover.classList.toggle('is-guided', guided);
     if (guided) {
-      setPage(active);
+      active = -1;
       update();
     } else {
       pages.forEach(page => page.removeAttribute('aria-hidden'));

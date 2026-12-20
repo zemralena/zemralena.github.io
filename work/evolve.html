@@ -11,44 +11,49 @@
 <link rel="stylesheet" href="../assets/css/evolve.css?v=20260926-8">
 <link rel="stylesheet" href="../assets/css/project-home-brand.css?v=20260926-20">
 <link rel="stylesheet" href="../assets/css/project-mobile.css?v=20260926-1" media="(max-width:760px)">
-  <link rel="stylesheet" href="../assets/css/featured-work.css?v=20261220-1">
+  <link rel="stylesheet" href="../assets/css/featured-work.css?v=20261220-2">
 </head>
 <body class="project-branded project-evolve"><a class="skip-link" href="#main-content">Skip to content</a><div class="progress" id="progress"></div>
-<nav><a class="brand" href="../index.html">ZEMRA LENA</a></nav>
+<nav class="project-bar" id="top" aria-label="Portfolio">
+  <a class="back" href="../index.html#work">← All work</a>
+  <a class="brand" href="../index.html">ZEMRA LENA</a>
+  <span><span>Featured Work</span> 06 / 06</span>
+</nav>
 <main id="main-content">
   <header class="project-opening project-opening--evolve" aria-labelledby="project-opening-title">
-    <div class="project-bar">
-      <a class="back" href="../index.html#work">← All work</a>
-      <span>Featured Work &nbsp; 06 / 06</span>
-    </div>
     <div class="project-opening-grid">
-      <aside class="project-brief" aria-label="Evolve Studio project details">
-        <div><strong>Focus</strong><span>Creative Direction</span></div>
-        <div><strong>Skills</strong><span>Brand strategy<br>Website planning<br>Social media strategy</span></div>
-        <div><strong>Deliverables</strong><span>Studio website<br>Visual identities<br>Content plans</span></div>
-        <div><a class="text-link" href="../assets/documents/zemra-lena-resume.pdf?v=20261219" target="_blank" rel="noopener">View my résumé ↗</a></div>
-      </aside>
       <div class="project-opening-copy">
-        <h1 id="project-opening-title"><a class="project-opening-title-link" href="https://evolvestudio.ai" target="_blank" rel="noopener">Evolve Studio <span aria-hidden="true">↗</span></a></h1>
+        <div class="project-focus">Creative Direction</div>
+        <h1 id="project-opening-title">Evolve Studio</h1>
+        <div class="position-details">
+          <strong>Founder</strong>
+          <span>Myrtle Beach, SC</span>
+          <span>May 2026 – Present</span>
+        </div>
         <p>I built Evolve Studio to help business owners tell a consistent story across their brand identity, website and social media. I develop visual guidelines and content plans around each client’s audience.</p>
       </div>
+      <aside class="project-brief" aria-label="Evolve Studio project details">
+        <div><strong>Skills</strong><span>Brand strategy<br>Website planning<br>Social media strategy</span></div>
+        <div><strong>Deliverables</strong><span>Studio website<br>Visual identities<br>Content plans</span></div>
+      </aside>
     </div>
   </header>
-
-  <section class="evolve-section offer-section" aria-labelledby="offer-title">
-    <div class="offer-grid reveal">
-      <h2 id="offer-title">What I offer.</h2>
-      <div class="offer-list"><div><span>01</span><h3>Brand identity</h3><p>Positioning, visual systems and messaging.</p></div><div><span>02</span><h3>Website</h3><p>Strategy, design, copy and build.</p></div><div><span>03</span><h3>Social media</h3><p>Content systems, planning and creative direction.</p></div></div>
+  <div class="work-index" role="navigation" aria-label="Project sections">
+    <h2 id="samples-title">Selected work</h2>
+    <div>
+      <a href="#client-website">Website <span aria-hidden="true">↓</span></a>
+      <a href="#client-brand">Brand book <span aria-hidden="true">↓</span></a>
+      <a href="#services">Services <span aria-hidden="true">↓</span></a>
     </div>
-  </section>
-
-  <section class="evolve-section pho-case" aria-labelledby="pho-title">
+  </div>
+  <div class="project-samples" role="region" aria-labelledby="samples-title">
+    <section class="evolve-section pho-case" aria-labelledby="pho-title">
     <div class="pho-header reveal">
-      <h2 id="pho-title">Selected client work</h2>
+      <h2 id="pho-title">Pho Love</h2>
       <img src="../assets/work/evolve/pho-love-logo.png" alt="Pho Love logo" width="900" height="900" loading="lazy">
     </div>
     <div class="pho-work-stack">
-      <article class="pho-work-block pho-website-feature reveal" aria-labelledby="pho-website-title">
+      <article id="client-website" class="pho-work-block pho-website-feature reveal" aria-labelledby="pho-website-title">
         <div class="pho-work-heading"><div><h3 id="pho-website-title">Website</h3><p>A focused digital home for the restaurant.</p></div></div>
         <a class="pho-browser" href="https://doitpholove.com/" target="_blank" rel="noopener" aria-label="Visit the Pho Love website">
           <div class="pho-browser-bar"><i></i><i></i><i></i><span>doitpholove.com</span><b>Visit website ↗</b></div>
@@ -56,7 +61,7 @@
         </a>
       </article>
 
-      <article class="pho-work-block pho-brand-book" aria-labelledby="pho-brand-title">
+      <article id="client-brand" class="pho-work-block pho-brand-book" aria-labelledby="pho-brand-title">
         <div class="pho-work-heading reveal"><div><h3 id="pho-brand-title">Brand book</h3><p>Scroll through the visual system.</p></div></div>
         <div class="pho-book-takeover" data-pho-brand-book>
           <div class="pho-book-stage">
@@ -98,12 +103,26 @@
 
     </div>
   </section>
+  </div>
+
+  <section id="services" class="project-details evolve-section offer-section" aria-labelledby="offer-title">
+    <div class="offer-grid reveal">
+      <div><h2 id="offer-title">Studio services</h2><a class="studio-site" href="https://evolvestudio.ai" target="_blank" rel="noopener">Visit Evolve Studio ↗</a></div>
+      <div class="offer-list"><div><span>01</span><h3>Brand identity</h3><p>Positioning, visual systems and messaging.</p></div><div><span>02</span><h3>Website</h3><p>Strategy, design, copy and build.</p></div><div><span>03</span><h3>Social media</h3><p>Content systems, planning and creative direction.</p></div></div>
+    </div>
+  </section>
 
   <div class="next" role="navigation" aria-label="Featured work">
     <a href="athletics.html" rel="prev"><small>← Previous project</small><b>Penn State Athletics</b></a>
     <a href="waccamaw.html" rel="next"><small>Next project →</small><b>Waccamaw Dermatology</b></a>
   </div>
-  <div class="portfolio-return"><a href="../index.html#work">All work</a><a href="../index.html#capabilities">Skills</a><a href="../index.html#contact">Contact</a></div>
+  <div class="portfolio-return" role="navigation" aria-label="More from Zemra">
+    <a href="#top">Back to top ↑</a>
+    <a href="../index.html#work">All work</a>
+    <a href="../index.html#capabilities">Skills</a>
+    <a class="text-link" href="../assets/documents/zemra-lena-resume.pdf?v=20261219" target="_blank" rel="noopener">View my résumé ↗</a>
+    <a href="../index.html#contact">Contact</a>
+  </div>
 </main>
 <script src="../assets/js/project.js?v=20260925-media2"></script>
 <script src="../assets/js/evolve.js?v=20260926-3"></script>
