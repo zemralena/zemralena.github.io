@@ -84,10 +84,23 @@
 
 
 .social-work,.social-graphics{color:var(--portfolio-cream);scroll-margin-top:76px}
-.social-work .reels-heading,.reel-notes,.social-graphics{
+.social-work .reels-heading,.social-graphics{
   padding:0 clamp(20px,5vw,76px);
 }
-.social-work h2,.social-graphics h2{margin:0 0 clamp(24px,3vw,42px)}
+.social-work .reels-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.social-work .reels-heading,.social-graphics h2{margin:0 0 clamp(24px,3vw,42px)}
+.social-work h2{margin:0}
+.reel-motion{
+  padding:11px 18px;
+  border:1px solid currentColor;
+  border-radius:40px;
+  background:transparent;
+  color:var(--portfolio-cream);
+  font:600 15px/1.25 var(--portfolio-sans);
+  cursor:pointer;
+}
+.reel-motion:is(:hover,:focus-visible){color:var(--portfolio-canvas);background:var(--portfolio-butter)}
+.reel-screen .fb-video,.reel-screen .fb-video>span{display:block;width:100%;height:100%}
 /* Reuse the Athletics phone frames, with space for the public video players. */
 .social-work .reel-story,.social-work .reel-stage{background:var(--portfolio-canvas)}
 .social-work .reel-stage{justify-content:safe center;padding-inline:clamp(20px,4vw,60px)}
@@ -106,30 +119,9 @@
   background:#000;
 }
 .reel-screen iframe{display:block;width:100%;height:100%;border:0}
-/* Instagram places the vertical player in a centered 4:5 area below its 54px header. */
-.reel-screen iframe[src*="instagram.com"]{
-  position:absolute;
-  top:-54px;
-  left:50%;
-  transform:translateX(-50%);
-  width:320px;
-  height:600px;
-}
-/* Keep the full post visible when tabbing through Instagram's links. */
-.reel-stage.keyboard .reel-screen:focus-within iframe[src*="instagram.com"]{
-  top:0;
-  transform-origin:top center;
-  transform:translateX(-50%) scale(.663);
-}
 .reel-screen:focus-within{outline:2px solid var(--portfolio-butter);outline-offset:1px}
-.reel-notes,.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
-.reel-notes{margin-block:clamp(32px,4vw,64px) clamp(46px,6vw,90px)}
-.reel-notes>div{border-top:1px solid #a2c5d880;padding-top:22px}
-.reel-notes h3{color:var(--portfolio-butter);font-size:clamp(26px,2.45vw,38px);line-height:1.04;margin:0}
-.reel-notes p{margin:14px 0 0;font-size:clamp(17px,1.4vw,22px);line-height:1.45;text-wrap:pretty}
-.related-reel{display:inline-block;margin-top:14px;font-size:15px;color:var(--portfolio-sky);text-underline-offset:4px}
-.social-graphics{padding-bottom:clamp(38px,5.2vw,80px)}
-.social-grid{grid-template-columns:repeat(2,minmax(0,440px));justify-content:center}
+.social-graphics{margin-top:clamp(32px,4vw,64px);padding-bottom:clamp(38px,5.2vw,80px)}
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:clamp(24px,4vw,60px);justify-content:center}
 .social-post{margin:0;min-width:0;container-type:inline-size}
 .social-post iframe{
   display:block;
@@ -154,7 +146,6 @@
 .social-post a span:last-child{color:var(--portfolio-butter);white-space:nowrap}
 .social-post a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px;color:var(--portfolio-butter)}
 @media(max-width:760px){
-  .social-work .reels-heading,.reel-notes,.social-graphics{padding-inline:14px}
-  .reel-notes{grid-template-columns:minmax(0,1fr)}
+  .social-work .reels-heading,.social-graphics{padding-inline:14px}
   .social-grid{grid-template-columns:minmax(0,440px)}
 }
