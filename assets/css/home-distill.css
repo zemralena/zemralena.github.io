@@ -287,12 +287,27 @@ body,
 .featured-media--waccamaw{
   background:linear-gradient(115deg,#19334a,#367f9d);
 }
-.featured-media--waccamaw::before{
+.featured-stage .featured-links{
+  padding-top:clamp(108px,11vw,144px);
+}
+#waccamaw{position:relative}
+#waccamaw::before{
   content:"";
   position:absolute;
-  inset:0;
-  background:url("../logos/waccamaw-mark.png") center / auto 115% no-repeat;
-  opacity:.19;
+  inset-inline:0;
+  bottom:calc(100% + clamp(24px,2.4vw,38px));
+  margin:auto;
+  width:min(84%,clamp(244px,30vw,376px));
+  aspect-ratio:1862 / 340;
+  background:url("../logos/waccamaw.png") center / contain no-repeat;
+  filter:brightness(0) invert(1);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .35s ease;
+}
+#waccamaw.is-active::before{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  #waccamaw::before{transition:none}
 }
 .featured-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(min-width:761px){
@@ -300,6 +315,5 @@ body,
   .featured-links{gap:.45vw}
 }
 @media(max-width:760px){
-  .featured-media--waccamaw::before{background-size:120% auto}
   .featured-stage .featured-links{gap:10px}
 }
