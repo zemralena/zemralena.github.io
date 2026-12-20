@@ -9,13 +9,32 @@
   text-wrap:balance;
 }
 .project-waccamaw .project-opening-copy p{
-  max-width:32ch;
-  font-size:clamp(26px,2.7vw,43px);
-  line-height:1.1;
+  max-width:38ch;
+  font-size:clamp(24px,2.25vw,36px);
+  line-height:1.16;
+  text-wrap:pretty;
   letter-spacing:-.035em;
   margin-top:14px;
 }
-.project-waccamaw .project-brief span{color:var(--portfolio-canvas)}
+.position-details{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 0;
+  margin-top:clamp(22px,2.4vw,36px);
+  color:var(--portfolio-cream);
+  font-size:clamp(14px,1.2vw,18px);
+  line-height:1.35;
+}
+.position-details strong{flex-basis:100%;font-size:1.15em;color:var(--portfolio-butter)}
+.position-details span{white-space:nowrap}
+.position-details span+span::before{content:"·";margin:0 .65em}
+.project-waccamaw .project-brief{padding:clamp(20px,2.15vw,32px);gap:clamp(20px,2vw,30px)}
+.project-waccamaw .project-brief>div{padding-left:clamp(12px,1.2vw,20px)}
+.project-waccamaw .project-brief span{font-size:clamp(14px,1.15vw,18px);font-weight:500;line-height:1.45;color:var(--portfolio-canvas)}
+@media(max-width:360px){
+  .position-details{font-size:13px}
+  .position-details span+span::before{margin:0 .35em}
+}
 .project-waccamaw .project-brief a:focus-visible,
 .project-waccamaw .next a:focus-visible{outline-color:var(--portfolio-ocean)}
 .brands,.work-detail{padding:clamp(38px,5.2vw,80px) clamp(20px,5vw,76px)}
@@ -34,7 +53,7 @@
   padding:24px;
 }
 .brand-pair img{width:85%;height:auto;margin:auto}
-.brand-pair a:last-child{background:#58413c;color:white}
+.brand-pair a:last-child{background:#1e5687;color:white}
 .brand-pair a:last-child img{width:52%}
 .brand-pair span{font-size:15px;font-weight:700;justify-self:end}
 .brand-pair a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
