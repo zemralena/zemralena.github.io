@@ -80,6 +80,16 @@
   const cards = aboutStory?.querySelector('.about-pin');
   const factTrack = cards?.querySelector('.fact-track');
   if (aboutStory && pinnedFrame && cards && factTrack) {
+    const mobilePin = matchMedia('(max-width:760px) and (min-height:640px) and (prefers-reduced-motion:no-preference)');
+    const intro = aboutStory.querySelector('.about-intro');
+    function fitFrame() {
+      aboutStory.classList.toggle('can-pin', mobilePin.matches);
+      const inset = Number.parseFloat(getComputedStyle(pinnedFrame).top) || 0;
+      if (mobilePin.matches && pinnedFrame.offsetHeight + inset + 10 > innerHeight) {
+        aboutStory.classList.remove('can-pin');
+      }
+      measureFacts();
+    }
     let frame, travel = 0, distance = 0, stickyTop = 0;
     const positionFacts = () => {
       if (frame || !distance) return;
@@ -88,8 +98,14 @@
         if (!distance) return;
         const offset = stickyTop - aboutStory.getBoundingClientRect().top;
         // Give the first and last facts a short pause inside the pinned frame.
-        const progress = Math.min(1, Math.max(0, (offset / distance - .05) / .9));
-        factTrack.style.transform = `translate3d(${-progress * travel}px,0,0)`;
+        let progress = Math.min(1, Math.max(0, (offset / distance - .05) / .9));
+        if (mobilePin.matches) {
+          // Settle on a complete card even if a finger stops between two facts.
+          // The browser still handles all vertical scrolling.
+          const intervals = factTrack.childElementCount - 1;
+          progress = Math.round(progress * intervals) / intervals;
+        }
+        factTrack.style.setProperty('transform', `translate3d(${-progress * travel}px,0,0)`, 'important');
       });
     };
     const measureFacts = () => {
@@ -104,16 +120,25 @@
       const padding = getComputedStyle(cards);
       const width = cards.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight);
       travel = Math.max(0, factTrack.scrollWidth - width);
-      distance = Math.round(travel * .78);
+      distance = mobilePin.matches
+        ? Math.round(pinnedFrame.offsetHeight * (factTrack.childElementCount - 1))
+        : Math.round(travel * .78);
       aboutStory.style.setProperty('--about-distance', distance + 'px');
       positionFacts();
     };
     const sizes = new ResizeObserver(measureFacts);
     sizes.observe(pinnedFrame);
-    sizes.observe(factTrack);
-    window.addEventListener('resize', measureFacts);
+    const reflow = new ResizeObserver(fitFrame);
+    reflow.observe(intro);
+    reflow.observe(factTrack);
+    mobilePin.addEventListener('change',fitFrame);
+    // Mobile browser bars resize the viewport on every scroll. The layout
+    // observers already handle actual size changes, including rotation.
+    window.addEventListener('resize', () => {
+      if (!mobilePin.matches) measureFacts();
+    });
     window.addEventListener('scroll', positionFacts, { passive: true });
-    measureFacts();
+    fitFrame();
   }
 
   const counters = [...document.querySelectorAll('[data-count]')];
@@ -206,6 +231,20 @@
     directions.forEach(button => { button.hidden = group.length < 2; });
   };
   directions.forEach(button => button.addEventListener('click', () => renderExample(current + Number(button.dataset.direction))));
+  // Only unzoomed pictures page sideways. Leave videos, pinch and zoomed pans native.
+  let swipe;
+  canvas.addEventListener('touchstart', event => {
+    swipe = event.touches.length === 1 && event.target.tagName === 'IMG' &&
+      !canvas.classList.contains('is-zoomed') ? event.touches[0] : null;
+  }, {passive:true});
+  canvas.addEventListener('touchcancel', () => { swipe = null; });
+  canvas.addEventListener('touchend', event => {
+    if (!swipe || group.length < 2) return;
+    const dx = event.changedTouches[0].clientX - swipe.clientX;
+    const dy = event.changedTouches[0].clientY - swipe.clientY;
+    swipe = null;
+    if (Math.abs(dx) > Math.max(44,Math.abs(dy)*1.5)) renderExample(current + (dx < 0 ? 1 : -1));
+  }, {passive:true});
   viewer.addEventListener('keydown', event => {
     if (event.target.tagName === 'VIDEO' || group.length < 2) return;
     if (event.key === 'ArrowLeft') renderExample(current - 1);
@@ -259,8 +298,8 @@
       button.addEventListener('click', () => {
         group = examples;
         viewer.querySelector('h2').textContent = gallery.closest('article').querySelector('h3').textContent;
-        viewer.showModal();
         renderExample(start + slide);
+        viewer.showModal();
       });
     });
   });
@@ -281,8 +320,38 @@
   const contactLinks = document.querySelector('.contact-links');
   const skills = document.querySelector('.capabilities-grid');
   const email = contactLinks.querySelector('a[href^="mailto:"]');
+  // The About section changes height on rotation. Keep the current skill or
+  // footer in view, without reacting to mobile browser bars sliding away.
+  const anchors = [...skills.querySelectorAll('.skill-anchor')];
+  let width = innerWidth, landscape = innerWidth > innerHeight;
+  let atFooter = false, activeAnchor, restoring = false;
+  function rememberSection() {
+    if (restoring || width !== innerWidth || width > 1024) return;
+    atFooter = document.documentElement.scrollHeight - scrollY - innerHeight < 24;
+    activeAnchor = null;
+    if (atFooter || skills.getBoundingClientRect().top > innerHeight * .3) return;
+    for (const anchor of anchors) {
+      if (anchor.getBoundingClientRect().top > innerHeight * .4) break;
+      activeAnchor = anchor;
+    }
+  }
+  window.addEventListener('resize', () => {
+    if (width === innerWidth) return;
+    const rotated = landscape !== (innerWidth > innerHeight) && Math.max(width, innerWidth) <= 1024;
+    width = innerWidth;
+    landscape = innerWidth > innerHeight;
+    if (!rotated || viewer.open || (!atFooter && !activeAnchor)) return;
+    restoring = true;
+    requestAnimationFrame(() => {
+      if (atFooter) window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
+      else activeAnchor.scrollIntoView({block:'start',behavior:'instant'});
+      restoring = false;
+      updateShortcut();
+    });
+  });
   let reachedEnd = false;
   const updateShortcut = () => {
+    rememberSection();
     const rect = contactLinks.getBoundingClientRect();
     if (rect.top < innerHeight || document.documentElement.scrollHeight - scrollY - innerHeight < 32) reachedEnd = true;
     const emailing = rect.bottom <= innerHeight;
