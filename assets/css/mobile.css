@@ -97,7 +97,8 @@
   .capabilities-grid .sample-label {font-size:clamp(11px,2.95vw,14px)}
   .capabilities-grid .capability-tags {margin-top:5px}
   .capabilities-grid .capability-tags li:nth-child(n) {letter-spacing:0;padding-inline:5px!important}
-  .capabilities .capabilities-grid::after {height:20px!important}
+  /* Give taller cards room to stay pinned behind the last skill title. */
+  .capabilities .capabilities-grid::after {height:calc(2 * var(--step) + 20px)!important}
   .work-viewer {width:calc(100% - 16px);max-width:100%;padding:10px;height:94svh}
   .work-viewer[open] {gap:8px}
   .work-viewer :is(header,footer) {gap:8px}

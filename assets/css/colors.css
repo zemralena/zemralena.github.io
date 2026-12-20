@@ -1,0 +1,114 @@
+/* Shared portfolio colors. Brand artwork and embedded players keep their own palettes. */
+:root {
+  --ink-deep:#111f32;
+  --ink-slate:#2e445f;
+  --ink-muted:#405979;
+  --blue-action:#285395;
+  --blue-light:#b5d2fa;
+  --blue-soft:#cfddf0;
+  --mist:#e5ebf2;
+  --porcelain:#f7f8fa;
+  --stone:#eeece8;
+  --snow:#fff;
+
+  /* Existing home and project components share the same palette. */
+  --canvas:var(--ink-deep);
+  --canvas-ink:var(--porcelain);
+  --cream:var(--porcelain);
+  --white:var(--snow);
+  --navy:var(--ink-deep);
+  --sky:var(--blue-soft);
+  --ocean:var(--ink-slate);
+  --butter:var(--blue-light);
+  --navy-surface:var(--mist);
+  --ocean-surface:var(--blue-soft);
+  --cream-surface:var(--porcelain);
+  --gold-surface:var(--blue-light);
+  --navy-ink:var(--ink-deep);
+  --cream-ink:var(--ink-deep);
+  --ocean-ink:var(--ink-deep);
+  --gold-ink:var(--ink-deep);
+  --portfolio-canvas:var(--ink-deep);
+  --portfolio-navy:var(--ink-deep);
+  --portfolio-ocean:var(--ink-muted);
+  --portfolio-sky:var(--mist);
+  --portfolio-butter:var(--blue-soft);
+  --portfolio-cream:var(--porcelain);
+  --portfolio-white:var(--snow);
+}
+
+.hero-meta p,.section-label h2,.section-heading,.about .eyebrow,
+.hero-meta nav a:is(:hover,:focus-visible) {color:var(--blue-light)}
+.about-intro h2 {color:var(--porcelain)}
+.about .about-underline {background-color:transparent}
+.fact-panel--butter {background:var(--stone)}
+.fact-panel--cream {background:var(--mist)}
+.featured-stage {background:var(--ink-slate)}
+.featured-logo--waccamaw {--project-background:linear-gradient(120deg,#21354e,#435e7e)}
+.featured-logo--evolve {--project-background:linear-gradient(120deg,#1e3649,#47616b)}
+.featured-stage .featured-shade {background:rgb(8 19 36 / 46%)}
+.featured-stage[data-active-project="2"] .featured-shade {background:rgb(8 15 25 / 36%)}
+.featured-stage:is([data-active-project="3"],[data-active-project="4"]) .featured-shade {
+  background:rgb(7 18 34 / 73%);
+}
+.featured-stage .featured-links a {color:var(--snow);text-shadow:0 2px 12px rgb(6 18 34 / 40%)}
+.featured-stage .featured-links a:is(.is-active,:hover,:focus-visible) {color:var(--blue-light)}
+.brand-controls button:is(:hover,:focus-visible) {color:var(--blue-light)}
+
+.campaign-strategy {--paper:var(--blue-soft)}
+.content-creation {--paper:var(--ink-slate);--ink-card:var(--snow)}
+.event-marketing {--paper:var(--porcelain)}
+.brand-identity {--paper:#c2d1e2}
+.copywriting {--paper:var(--stone)}
+.visual-design {--paper:#223956;--ink-card:var(--snow)}
+.capabilities-grid :is(.campaign-strategy,.event-marketing,.brand-identity,.copywriting) .skill-link {
+  color:#1c427a;
+}
+.capabilities-grid :is(.content-creation,.visual-design) .skill-link {color:#d1e4ff}
+.work-viewer {background:var(--ink-deep);color:var(--porcelain)}
+.work-viewer::backdrop,.media-dialog::backdrop {background:rgb(6 15 28 / 82%)}
+
+.contact .contact-links a:nth-child(1),body .floating-contact {
+  background:var(--blue-action);color:var(--snow);
+}
+.contact .contact-links a.studio-link:nth-child(3) {background:var(--ink-slate);color:var(--snow)}
+.contact .contact-links a:nth-child(n):is(:hover,:focus-visible) {
+  background:var(--ink-deep)!important;color:var(--snow)!important;filter:none;
+}
+body .floating-contact {
+  border-color:var(--snow)!important;
+  box-shadow:0 5px 20px rgb(17 31 50 / 28%),0 0 0 1px var(--ink-deep);
+}
+body .floating-contact.is-visible:is(:hover,:focus-visible) {color:var(--snow);background:var(--ink-deep)}
+body .floating-contact:focus-visible {outline-color:var(--blue-action)}
+
+body.project-branded {
+  --page:var(--ink-deep);
+  --paper:var(--porcelain);
+  --sun:var(--blue-soft);
+  --ice:var(--mist);
+  --rule:1px solid rgb(17 31 50 / 24%);
+}
+.project-branded .progress {background:var(--blue-light)}
+.project-branded .project-bar .brand,
+.project-branded main .project-opening .project-opening-copy h1 {color:var(--snow)}
+.project-branded .project-opening .project-focus {color:var(--blue-light)}
+.project-branded main .project-opening .project-brief strong {color:var(--ink-muted)}
+.project-branded .work-index a:is(:hover,:focus-visible) {color:#1c427a}
+.project-branded .work-set .clip-frame {background:var(--ink-deep)}
+.project-branded main .next a {background:var(--mist)}
+.project-branded main .next a:last-child {color:var(--snow);background:var(--blue-action)}
+.project-branded main .next a :is(b,small) {color:inherit}
+.project-branded .portfolio-return {color:var(--porcelain)}
+.project-branded .portfolio-return a:is(:hover,:focus-visible) {color:var(--blue-light)}
+.project-branded .media-dialog,.project-branded .dialog-toolbar {background:var(--porcelain);color:var(--ink-deep)}
+.project-branded .dialog-toolbar button {background:var(--ink-deep);color:var(--snow);border-color:var(--ink-deep)}
+.project-branded .work-set :focus-visible,.project-writing :focus-visible {outline-color:currentColor}
+
+.project-writing .writing-header h1 {color:var(--ink-deep)}
+.project-writing .writing-list a {border-color:var(--mist);background:var(--mist)}
+.project-writing .writing-list time,.project-writing .writing-list b {color:var(--ink-muted)}
+.project-writing .writing-list a:is(:hover,:focus-visible) {border-color:var(--blue-action);background:var(--blue-soft)}
+.project-writing .writing-more {background:var(--ink-deep);color:var(--snow)}
+.project-writing .writing-more a {background:var(--blue-light);color:var(--ink-deep)}
+.project-writing .writing-more a:is(:hover,:focus-visible) {background:var(--snow);color:var(--ink-deep)}
