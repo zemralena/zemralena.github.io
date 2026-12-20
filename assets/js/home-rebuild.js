@@ -11,16 +11,6 @@
     playback.observe(video);
   });
 
-  const photographySlides = [...document.querySelectorAll('.photography-rotation img')];
-  if (photographySlides.length > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    let photographyIndex = 0;
-    window.setInterval(() => {
-      photographySlides[photographyIndex].classList.remove('is-active');
-      photographyIndex = (photographyIndex + 1) % photographySlides.length;
-      photographySlides[photographyIndex].classList.add('is-active');
-    }, 4200);
-  }
-
   const stage = document.querySelector('.featured-stage');
   if (stage) {
     const links = [...stage.querySelectorAll('.featured-links a')];
@@ -170,31 +160,146 @@
     }, { passive: true });
   }
 
-  const brandBook = document.querySelector('.brand-book-flip');
-  if (brandBook && motionAllowed) {
-    const pageImage = brandBook.querySelector('img');
-    const pageCounter = brandBook.querySelector('span');
-    let currentPage = 1;
-    let pageTimer;
-    const turnPage = () => {
-      currentPage = currentPage % 18 + 1;
-      const page = String(currentPage).padStart(2, '0');
-      pageImage.classList.add('is-turning');
-      window.setTimeout(() => {
-        pageImage.src = `assets/work/pipeline/brand-book/${page}.webp`;
-        pageImage.alt = `PIPELINE brand guideline page ${currentPage}`;
-        pageCounter.textContent = `${page} / 18`;
-        pageImage.classList.remove('is-turning');
-        const next = new Image();
-        next.src = `assets/work/pipeline/brand-book/${String(currentPage % 18 + 1).padStart(2, '0')}.webp`;
-      }, 220);
-    };
-    const bookObserver = new IntersectionObserver(([entry]) => {
-      window.clearInterval(pageTimer);
-      if (entry.isIntersecting) pageTimer = window.setInterval(turnPage, 1800);
-    }, { threshold: .3 });
-    bookObserver.observe(brandBook);
-  }
+  // Keep the full-size examples separate from the small, muted previews.
+  const viewer = document.querySelector('.work-viewer');
+  const canvas = viewer.querySelector('.example-stage');
+  const caption = viewer.querySelector('footer span');
+  const directions = viewer.querySelectorAll('[data-direction]');
+  let group = [], current = 0;
+  const zoom = viewer.querySelector('.zoom-example');
+  const setZoom = enabled => {
+    canvas.classList.toggle('is-zoomed', enabled);
+    zoom.setAttribute('aria-pressed', String(enabled));
+    zoom.setAttribute('aria-label', enabled ? 'Zoom out' : 'Zoom in');
+    zoom.textContent = enabled ? '−' : '+';
+    canvas.scrollTo(0, 0);
+  };
+  zoom.addEventListener('click', () => setZoom(!canvas.classList.contains('is-zoomed')));
+  canvas.addEventListener('click', event => {
+    if (event.target.tagName === 'IMG') zoom.click();
+  });
+  const stopPreview = () => {
+    setZoom(false);
+    canvas.querySelector('video')?.pause();
+    canvas.replaceChildren();
+  };
+  const renderExample = index => {
+    current = (index + group.length) % group.length;
+    const item = group[current];
+    stopPreview();
+    const enlarged = item.cloneNode(true);
+    enlarged.hidden = false;
+    zoom.hidden = enlarged.tagName === 'VIDEO';
+    if (enlarged.tagName === 'VIDEO') {
+      enlarged.controls = true;
+      enlarged.muted = true;
+      enlarged.loop = false;
+      enlarged.preload = 'auto';
+    } else {
+      enlarged.loading = 'eager';
+    }
+    canvas.append(enlarged);
+    if (enlarged.tagName === 'VIDEO') enlarged.play().catch(() => {});
+    const label = item.alt || item.getAttribute('aria-label');
+    caption.textContent = (group.length > 1 ? (current + 1) + ' / ' + group.length + '   ·   ' : '') + label;
+    directions.forEach(button => { button.hidden = group.length < 2; });
+  };
+  directions.forEach(button => button.addEventListener('click', () => renderExample(current + Number(button.dataset.direction))));
+  viewer.addEventListener('keydown', event => {
+    if (event.target.tagName === 'VIDEO' || group.length < 2) return;
+    if (event.key === 'ArrowLeft') renderExample(current - 1);
+    if (event.key === 'ArrowRight') renderExample(current + 1);
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', stopPreview);
+
+  document.querySelectorAll('.skill-media').forEach(gallery => {
+    const examples = [];
+    const buttons = [...gallery.querySelectorAll('.sample')];
+    buttons.forEach(button => {
+      const start = examples.length;
+      const items = [...button.querySelectorAll('img,video')];
+      if (button.dataset.series === 'book') {
+        for (let page = 2; page <= 18; page++) {
+          const image = new Image();
+          image.loading = 'lazy';
+          image.src = items[0].src.replace('01.webp', String(page).padStart(2,'0') + '.webp');
+          image.alt = 'PIPELINE brand guidelines, page ' + page;
+          items.push(image);
+        }
+      }
+      examples.push(...items);
+      let slide = 0;
+      if (items.length > 1) {
+        const counter = button.querySelector('.sample-count');
+        const updateLabel = () => { counter.textContent = (slide + 1) + ' / ' + items.length; };
+        updateLabel();
+        let timer;
+        const rotation = new IntersectionObserver(([entry]) => {
+          clearInterval(timer);
+          if (!entry.isIntersecting || !motionAllowed) return;
+          timer = setInterval(() => {
+            if (viewer.open || document.hidden || button.matches(':hover, :focus-visible')) return;
+            const next = (slide + 1) % items.length;
+            const image = items[next];
+            image.loading = 'eager';
+            if (!image.complete || !image.naturalWidth) return;
+            items[slide].hidden = true;
+            if (!image.isConnected) button.querySelector('.sample-art').append(image);
+            image.hidden = false;
+            slide = next;
+            updateLabel();
+          }, 3600);
+        });
+        rotation.observe(button);
+      }
+      button.addEventListener('click', () => {
+        group = examples;
+        viewer.querySelector('h2').textContent = gallery.closest('article').querySelector('h3').textContent;
+        viewer.showModal();
+        renderExample(start + slide);
+      });
+    });
+  });
+
+  // Reveal covered content when keyboard focus moves back through the stack.
+  document.querySelector('.capabilities-grid').addEventListener('focusin', event => {
+    const target = event.target;
+    if (!target.matches(':focus-visible') || target.closest('.capability-title')) return;
+    const card = target.closest('.capability');
+    const next = card?.nextElementSibling?.nextElementSibling;
+    if (next && next.getBoundingClientRect().top < target.getBoundingClientRect().bottom) {
+      card.previousElementSibling.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  });
+
+  // Once the visitor reaches the end, keep a shortcut available on the way back up.
+  const shortcut = document.querySelector('.floating-contact');
+  const contactLinks = document.querySelector('.contact-links');
+  const skills = document.querySelector('.capabilities-grid');
+  const email = contactLinks.querySelector('a[href^="mailto:"]');
+  let reachedEnd = false;
+  const updateShortcut = () => {
+    const rect = contactLinks.getBoundingClientRect();
+    if (rect.top < innerHeight || document.documentElement.scrollHeight - scrollY - innerHeight < 32) reachedEnd = true;
+    const emailing = rect.bottom <= innerHeight;
+    const aboveSkills = skills.getBoundingClientRect().top > innerHeight;
+    const visible = reachedEnd && (rect.bottom < innerHeight - 72 ||
+      (aboveSkills && scrollY > innerHeight && innerWidth > 760));
+    const destination = emailing ? email.href : '#contact';
+    if (shortcut.classList.contains('is-visible') === visible &&
+        (!visible || shortcut.getAttribute('href') === destination)) return;
+    shortcut.classList.toggle('is-visible', visible);
+    shortcut.setAttribute('aria-hidden', String(!visible));
+    shortcut.tabIndex = visible ? 0 : -1;
+    shortcut.href = destination;
+    shortcut.setAttribute('aria-label', emailing ? 'Contact Zemra by email' : 'Go to contact options');
+  };
+  window.addEventListener('scroll', updateShortcut, { passive: true });
+  window.addEventListener('resize', updateShortcut);
+  updateShortcut();
 
   const contactSection = document.querySelector('.contact');
   if (contactSection) {

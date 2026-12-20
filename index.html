@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/css/home-rebuild.css?v=20260927-88">
   <link rel="stylesheet" href="assets/css/home-distill.css?v=20261220-3">
   <link rel="stylesheet" href="assets/css/home-mobile.css?v=20260927-5" media="(max-width:760px)">
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=20261220-2">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=20261220-3">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -20,14 +20,18 @@
     <h1 aria-label="Zemra Lena"><span>ZEMRA</span> <span>LENA</span></h1>
     <div class="hero-meta">
       <p>Marketing Portfolio</p>
-      <p>Campaign Strategy · Social Media · Event Marketing</p>
+      <nav aria-label="Portfolio sections">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#capabilities">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/documents/zemra-lena-resume.pdf?v=20261219" target="_blank" rel="noopener">Résumé ↗</a>
+      </nav>
     </div>
   </header>
 
   <section class="featured" id="work" aria-labelledby="work-title">
-    <div class="section-label"><h2 id="work-title">Featured Work</h2>
-      <nav aria-label="Portfolio sections"><a href="#about">About</a><a href="#capabilities">Skills</a><a href="#contact">Contact</a></nav>
-    </div>
+    <div class="section-label"><h2 id="work-title">Featured Work</h2></div>
     <div class="featured-stage" data-active-project="0">
       <div class="featured-images" aria-hidden="true">
         <div class="featured-media featured-logo featured-logo--waccamaw is-active" data-project="0"><picture><source media="(max-width:760px)" srcset="assets/logos/waccamaw-mark.png"><img src="assets/logos/waccamaw.png" alt=""></picture></div>
@@ -84,63 +88,115 @@
   <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
     <h2 class="section-heading" id="capabilities-title">Marketing Skills</h2>
     <div class="capabilities-grid">
-      <article class="capability capability--blue reveal" id="campaign-strategy">
-        <div class="capability-title"><h3>Campaign Strategy</h3></div>
+      <div class="skill-anchor" id="campaign-strategy" style="--order:0" aria-hidden="true"></div>
+      <article class="capability capability--blue campaign-strategy" style="--order:0">
+        <div class="capability-title"><h3><a href="#campaign-strategy">Campaign Strategy</a></h3></div>
         <div class="capability-copy">
           <p>For Vichy Dercos, I turned consumer research into a campaign concept, outdoor ads and a media plan.</p>
           <ul class="capability-tags" aria-label="Campaign Strategy skills"><li>Audience Research</li><li>Brand Positioning</li><li>Media Planning</li></ul>
           <a class="skill-link" href="work/loreal.html">Explore the L’Oréal concept <span aria-hidden="true">→</span></a>
         </div>
-        <div class="capability-media capability-media--contain"><img src="assets/work/loreal/billboard.webp" alt="Dercos outdoor advertising campaign installed on a city building" loading="lazy"></div>
+        <div class="skill-media" style="--items:2">
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge Outdoor ad preview">
+            <span class="sample-art"><img src="assets/work/loreal/billboard.webp" alt="Vichy Dercos billboard concept" loading="lazy"></span>
+            <span class="sample-label">Outdoor ad <b aria-hidden="true">↗</b></span>
+          </button>
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge Campaign artwork preview">
+            <span class="sample-art"><img src="assets/work/loreal/prouder.webp" alt="Vichy Dercos campaign artwork" loading="lazy"></span>
+            <span class="sample-label">Campaign artwork <b aria-hidden="true">↗</b></span>
+          </button>
+        </div>
       </article>
-      <article class="capability capability--cream reveal" id="content-creation">
-        <div class="capability-title"><h3>Social Media &amp; Video</h3></div>
+      <div class="skill-anchor" id="content-creation" style="--order:1" aria-hidden="true"></div>
+      <article class="capability capability--cream content-creation" style="--order:1">
+        <div class="capability-title"><h3><a href="#content-creation">Social Media &amp; Video</a></h3></div>
         <div class="capability-copy">
           <p>I plan, film and edit short videos, from provider interviews for Waccamaw to game-day highlights for Penn State.</p>
           <ul class="capability-tags" aria-label="Social Media &amp; Video skills"><li>Social Strategy</li><li>Interviews</li><li>Video Editing</li><li>Performance Reporting</li></ul>
           <a class="skill-link" href="work/waccamaw.html">Watch the dermatology Reels <span aria-hidden="true">→</span></a>
         </div>
-        <div class="phone-showcase" aria-label="Top-performing TEDxPSU and Penn State Athletics social content">
-          <figure class="phone-preview"><div class="phone-screen"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/tedx-invitation-reel.jpg" aria-label="TEDxPSU conference invitation reel with 41.7 thousand views"><source src="assets/video/tedx-invitation-reel.mp4" type="video/mp4"></video></div><figcaption><strong>41.7K</strong> views</figcaption></figure>
-          <figure class="phone-preview"><div class="phone-screen"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/tedx-venue-reel.jpg" aria-label="TEDxPSU venue reel with 25.1 thousand views"><source src="assets/video/tedx-venue-reel.mp4" type="video/mp4"></video></div><figcaption><strong>25.1K</strong> views</figcaption></figure>
-          <figure class="phone-preview"><div class="phone-screen"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/amcc-championship-poster.jpg" aria-label="Penn State Athletics championship reel with 13.5 thousand views"><source src="assets/video/amcc-championship.mp4" type="video/mp4"></video></div><figcaption><strong>13.5K</strong> views</figcaption></figure>
+        <div class="skill-media" style="--items:3">
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge 41.7K views preview">
+            <span class="sample-art"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/tedx-invitation-reel.jpg" aria-label="TEDxPSU conference invitation reel with 41.7 thousand views"><source src="assets/video/tedx-invitation-reel.mp4" type="video/mp4"></video></span>
+            <span class="sample-label">41.7K views <b aria-hidden="true">↗</b></span>
+          </button>
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge 25.1K views preview">
+            <span class="sample-art"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/tedx-venue-reel.jpg" aria-label="TEDxPSU venue reel with 25.1 thousand views"><source src="assets/video/tedx-venue-reel.mp4" type="video/mp4"></video></span>
+            <span class="sample-label">25.1K views <b aria-hidden="true">↗</b></span>
+          </button>
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge 13.5K views preview">
+            <span class="sample-art"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/amcc-championship-poster.jpg" aria-label="Penn State Athletics championship reel with 13.5 thousand views"><source src="assets/video/amcc-championship.mp4" type="video/mp4"></video></span>
+            <span class="sample-label">13.5K views <b aria-hidden="true">↗</b></span>
+          </button>
         </div>
       </article>
-      <article class="capability capability--event reveal" id="event-marketing">
-        <div class="capability-title"><h3>Event Marketing</h3></div>
+      <div class="skill-anchor" id="event-marketing" style="--order:2" aria-hidden="true"></div>
+      <article class="capability capability--event event-marketing" style="--order:2">
+        <div class="capability-title"><h3><a href="#event-marketing">Event Marketing</a></h3></div>
         <div class="capability-copy">
           <p>I led marketing for two TEDxPSU conferences, from announcing the speakers to covering the event live.</p>
           <ul class="capability-tags" aria-label="Event Marketing skills"><li>Team Leadership</li><li>Email Marketing</li><li>Live Coverage</li><li>Budget Management</li></ul>
           <a class="skill-link" href="work/tedx.html">See the TEDxPSU campaigns <span aria-hidden="true">→</span></a>
         </div>
-        <div class="capability-media"><img src="assets/work/tedx-zeitgeist/tedx-team-stage.jpg" alt="The TEDxPSU team on stage at Zeitgeist" loading="lazy"></div>
+        <div class="skill-media" style="--items:1">
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge TEDxPSU · Zeitgeist preview">
+            <span class="sample-art"><img src="assets/work/tedx-zeitgeist/tedx-team-stage.jpg" alt="TEDxPSU team on stage at Zeitgeist" loading="lazy"></span>
+            <span class="sample-label">TEDxPSU · Zeitgeist <b aria-hidden="true">↗</b></span>
+          </button>
+        </div>
       </article>
-      <article class="capability capability--yellow reveal" id="brand-identity">
-        <div class="capability-title"><h3>Brand Identity</h3></div>
+      <div class="skill-anchor" id="brand-identity" style="--order:3" aria-hidden="true"></div>
+      <article class="capability capability--yellow brand-identity" style="--order:3">
+        <div class="capability-title"><h3><a href="#brand-identity">Brand Identity</a></h3></div>
         <div class="capability-copy">
           <p>I created guidelines for Penn State’s PIPELINE program so its website, recruitment materials and videos would feel connected.</p>
           <ul class="capability-tags" aria-label="Brand Identity skills"><li>Art Direction</li><li>Logo Systems</li><li>Typography</li><li>Brand Guidelines</li></ul>
           <a class="skill-link" href="work/pipeline.html">Browse the PIPELINE brand book <span aria-hidden="true">→</span></a>
         </div>
-        <div class="brand-book-flip" aria-label="PIPELINE brand guidelines automatically turning through eighteen pages"><img src="assets/work/pipeline/brand-book/01.webp" alt="PIPELINE brand guideline page 1" loading="lazy"><span aria-hidden="true">01 / 18</span></div>
+        <div class="skill-media" style="--items:1">
+          <button type="button" class="sample" data-series="book" aria-haspopup="dialog" aria-label="Enlarge PIPELINE brand book preview">
+            <span class="sample-art"><img src="assets/work/pipeline/brand-book/01.webp" alt="PIPELINE brand guidelines, page 1" loading="lazy"></span>
+            <span class="sample-label">PIPELINE brand book <span class="sample-count"></span> <b aria-hidden="true">↗</b></span>
+          </button>
+        </div>
       </article>
-      <article class="capability capability--dark reveal" id="copywriting">
-        <div class="capability-title"><h3>Copywriting &amp; Editorial</h3></div>
+      <div class="skill-anchor" id="copywriting" style="--order:4" aria-hidden="true"></div>
+      <article class="capability capability--dark copywriting" style="--order:4">
+        <div class="capability-title"><h3><a href="#copywriting">Copywriting &amp; Editorial</a></h3></div>
         <div class="capability-copy">
           <p>I write articles, newsletters and campaign copy, adapting the voice to the reader and the channel.</p>
           <ul class="capability-tags" aria-label="Copywriting &amp; Editorial skills"><li>Feature Writing</li><li>Email Copy</li><li>Web Copy</li><li>Brand Voice</li></ul>
           <a class="skill-link" href="work/writing.html">Read my published articles <span aria-hidden="true">→</span></a>
         </div>
-        <a class="article-preview" href="work/writing.html" aria-label="Read Zemra Lena's published articles"><img src="assets/work/writing/capstone.jpg" alt="PIPELINE Capstone article preview" loading="lazy"><span>Read the articles <b aria-hidden="true">↗</b></span></a>
+        <div class="skill-media" style="--items:2">
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge Capstone feature preview">
+            <span class="sample-art"><img src="assets/work/writing/capstone.jpg" alt="PIPELINE Capstone article" loading="lazy"></span>
+            <span class="sample-label">Capstone feature <b aria-hidden="true">↗</b></span>
+          </button>
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge Student spotlight preview">
+            <span class="sample-art"><img src="assets/work/writing/orsetti.jpg" alt="Student spotlight on Adelaide Orsetti" loading="lazy"></span>
+            <span class="sample-label">Student spotlight <b aria-hidden="true">↗</b></span>
+          </button>
+        </div>
       </article>
-      <article class="capability capability--ocean reveal" id="visual-design">
-        <div class="capability-title"><h3>Photography &amp; Design</h3></div>
+      <div class="skill-anchor" id="visual-design" style="--order:5" aria-hidden="true"></div>
+      <article class="capability capability--ocean visual-design" style="--order:5">
+        <div class="capability-title"><h3><a href="#visual-design">Photography &amp; Design</a></h3></div>
         <div class="capability-copy">
           <p>I photographed engineering students in the lab for PIPELINE and captured game-day moments for Penn State Altoona Athletics.</p>
           <ul class="capability-tags" aria-label="Photography &amp; Design skills"><li>Sports Photography</li><li>Graphic Design</li><li>Social Content</li></ul>
           <a class="skill-link" href="work/athletics.html">See Penn State Athletics coverage <span aria-hidden="true">→</span></a>
         </div>
-        <div class="capability-media-pair"><figure class="photography-rotation" aria-label="PIPELINE program photography by Zemra Lena"><div class="photography-slides"><img class="is-active" src="assets/work/pipeline/P1000704.webp" alt="Students touring an anechoic chamber" loading="lazy"><img src="assets/work/pipeline/P1000719.webp" alt="Interior detail of an anechoic chamber" loading="lazy"><img src="assets/work/pipeline/P1000746.webp" alt="Students touring an engineering research facility" loading="lazy"><img src="assets/work/pipeline/P1000761.webp" alt="PIPELINE students inside a research laboratory" loading="lazy"></div><figcaption>Photography</figcaption></figure><figure><video autoplay muted loop playsinline preload="metadata" poster="assets/video/papertowns-animation.jpg" aria-label="TEDxPSU Paper Towns animation"><source src="assets/video/papertowns-animation.mp4" type="video/mp4"></video><figcaption>Paper Towns animation</figcaption></figure></div>
+        <div class="skill-media" style="--items:2">
+          <button type="button" class="sample" data-series="photos" aria-haspopup="dialog" aria-label="Enlarge PIPELINE photography preview">
+            <span class="sample-art"><img src="assets/work/pipeline/P1000704.webp" alt="Students touring an anechoic chamber" loading="lazy"><img hidden src="assets/work/pipeline/P1000719.webp" alt="Interior detail of an anechoic chamber" loading="lazy"><img hidden src="assets/work/pipeline/P1000746.webp" alt="Students touring an engineering research facility" loading="lazy"><img hidden src="assets/work/pipeline/P1000761.webp" alt="PIPELINE students inside a research laboratory" loading="lazy"></span>
+            <span class="sample-label">PIPELINE photography <span class="sample-count"></span> <b aria-hidden="true">↗</b></span>
+          </button>
+          <button type="button" class="sample" aria-haspopup="dialog" aria-label="Enlarge Paper Towns animation preview">
+            <span class="sample-art"><video autoplay muted loop playsinline preload="metadata" poster="assets/video/papertowns-animation.jpg" aria-label="TEDxPSU Paper Towns animation"><source src="assets/video/papertowns-animation.mp4" type="video/mp4"></video></span>
+            <span class="sample-label">Paper Towns animation <b aria-hidden="true">↗</b></span>
+          </button>
+        </div>
       </article>
     </div>
   </section>
@@ -153,7 +209,7 @@
       <div class="contact-links" aria-label="Contact links">
         <a href="mailto:zemralena3@gmail.com"><span class="contact-link-label">Email me ↗</span><span class="contact-preview contact-preview--email" aria-hidden="true"><span class="email-mark">@</span><span class="email-preview-copy"><small>Email me at</small><strong>zemralena3@gmail.com</strong><em>Click to open your email app</em></span></span></a>
         <a href="https://www.linkedin.com/in/zemralena/" target="_blank" rel="noopener"><span class="contact-link-label">LinkedIn ↗</span><span class="contact-preview contact-preview--linkedin" aria-hidden="true"><span class="linkedin-preview-bar"><b>in</b><small>My profile</small></span><span class="linkedin-preview-body"><img src="assets/photos/zemra-contact-headshot.png" alt=""><span><strong>Zemra Lena</strong><small>Brand &amp; Social Marketer · Evolve Studio</small><small>Greater Myrtle Beach Area</small><em>linkedin.com/in/zemralena</em></span></span></span></a>
-        <a href="https://evolvestudio.ai" target="_blank" rel="noopener"><span class="contact-link-label">Evolve Studio ↗</span><span class="contact-preview contact-preview--site" aria-hidden="true"><img src="assets/work/evolve/evolve-studio-home.png" alt=""><span><small>Creative studio</small><strong>Visit evolvestudio.ai</strong></span></span></a>
+        <a class="studio-link" href="https://evolvestudio.ai" target="_blank" rel="noopener"><span class="contact-link-label">Evolve Studio ↗</span><span class="contact-preview contact-preview--site" aria-hidden="true"><img src="assets/work/evolve/evolve-studio-home.png" alt=""><span><small>Creative studio</small><strong>Visit evolvestudio.ai</strong></span></span></a>
         <a href="assets/documents/zemra-lena-resume.pdf?v=20261219" target="_blank" rel="noopener"><span class="contact-link-label">Resume ↗</span><span class="contact-preview contact-preview--resume" aria-hidden="true"><img src="assets/documents/zemra-lena-resume-preview.png?v=20261219" alt=""><span><small>Resume preview</small><strong>Open the full PDF</strong></span></span></a>
       </div>
       <a class="back-top" href="#top">Back to top ↑</a>
@@ -162,6 +218,24 @@
   </footer>
 </main>
 
-<script src="assets/js/home-rebuild.js?v=20261220-3" defer></script>
+<a class="floating-contact" href="#contact" aria-hidden="true" tabindex="-1">
+  <img src="assets/photos/zemra-contact-headshot.png" alt="" width="44" height="44">
+  <span>Contact</span>
+</a>
+<dialog class="work-viewer" aria-labelledby="example-title">
+  <header>
+    <h2 id="example-title"></h2>
+    <button class="zoom-example" type="button" aria-label="Zoom in" aria-pressed="false">+</button>
+    <form method="dialog"><button aria-label="Close preview">×</button></form>
+  </header>
+  <div class="example-stage"></div>
+  <footer>
+    <button type="button" data-direction="-1" aria-label="Previous example">←</button>
+    <span aria-live="polite"></span>
+    <button type="button" data-direction="1" aria-label="Next example">→</button>
+  </footer>
+</dialog>
+
+<script src="assets/js/home-rebuild.js?v=20261220-4" defer></script>
 </body>
 </html>
