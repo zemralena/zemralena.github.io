@@ -1,8 +1,7 @@
 /* Portfolio navigation and skill examples */
 .hero-meta{grid-template-columns:auto 1fr}
-.hero-meta nav a:last-child{border:1.5px solid;border-radius:40px;padding:8px 18px}
-.hero-meta nav a:last-child:hover{background:var(--canvas-ink);color:var(--canvas);text-decoration:none}
-.section-label{justify-content:flex-start}
+.featured .section-label{display:flex;justify-content:center;text-align:center}
+.featured #work-title{margin-inline:auto;text-align:center}
 .hero-meta nav{justify-self:end;display:flex;align-items:center;gap:clamp(14px,3vw,46px)}
 .hero-meta nav a,.skill-link,.back-top{
   display:inline-block;color:inherit;font-size:clamp(15px,1.4vw,21px);font-weight:700;
@@ -40,12 +39,12 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 }
 @media(max-width:760px){
   .hero-meta nav{width:100%;justify-content:space-evenly;gap:6px;margin-top:6px}
-  .hero-meta nav a:last-child{padding:6px 9px}
   .hero-meta{margin-bottom:0}
   .section-label{padding:0 6px}
   .section-label h2,.hero-meta nav a{font-size:clamp(12px,3.65vw,16px)}
   .about-scroll{margin-top:0}
   .about-pin{margin-top:20px}
+  .fact-panel .fact-copy{padding-bottom:20px}
   .fact-panel.fact-panel--butter{grid-template-rows:clamp(310px,100vw,530px) auto}
   .fact-panel.fact-panel--butter figure{height:100%}
   .capabilities-grid .capability-title h3{font-size:clamp(30px,8.2vw,38px)}
@@ -111,7 +110,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .capability-title a:hover::after,.capability-title a:focus-visible::after{opacity:1}
 .capability-title a:focus-visible{outline-offset:-3px}
 .capabilities-grid .capability-copy{
-  margin:0;align-self:center;gap:clamp(12px,2.2svh,26px);max-width:510px;
+  margin:0;align-self:start;padding-top:clamp(4px,1svh,12px);gap:clamp(12px,2.2svh,26px);max-width:510px;
 }
 .capabilities-grid .capability-copy>p{
   font-size:clamp(18px,min(2vw,3.15svh),32px);letter-spacing:-.023em;line-height:1.18;margin:0;
@@ -150,12 +149,12 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
   .capabilities-grid{--step:clamp(34px,5svh,48px);--height:min(100svh,850px);--edge:6px;gap:0}
   .capabilities-grid .capability:nth-child(n){
     grid-template-columns:1fr;grid-template-rows:var(--step) auto minmax(0,1fr);
-    padding:0 14px 16px;row-gap:10px;
+    padding:0 14px 16px;row-gap:6px;
   }
   .capabilities-grid .capability-title h3{font-size:clamp(20px,min(6.45vw,3.5svh),30px)}
   .capabilities-grid .capability-title a{justify-content:center}
   .capability-title a::after{display:none}
-  .capabilities-grid .capability-copy{gap:8px;justify-self:center}
+  .capabilities-grid .capability-copy{gap:8px;justify-self:center;padding-top:0}
   .capabilities-grid .capability-copy>p{font-size:clamp(14px,2svh,18px);max-width:40ch}
   .capabilities-grid .skill-link{padding:4px 0}
   .capabilities-grid .capability .skill-media{max-height:420px;padding:0;gap:8px}
@@ -214,23 +213,30 @@ html:has(.work-viewer[open]){overflow:hidden}
 .example-stage :is(img,video){width:100%;height:100%;object-fit:contain;min-height:0}
 .contact-links a.studio-link:nth-child(3){background:#005268;color:var(--cream-surface)}
 .contact-links a.studio-link:nth-child(3):is(:hover,:focus-visible){background:#003049!important;color:var(--gold-surface)!important}
+/* Keep the full tap target centered, including during the entrance animation. */
 body .floating-contact{
-  left:auto;right:clamp(12px,2vw,28px);bottom:max(12px,env(safe-area-inset-bottom));
-  transform:translateY(20px) scale(.94);padding:5px 18px 5px 5px;font-size:18px;
-  gap:10px;box-shadow:0 4px 18px rgba(0,27,42,.21);border:1px solid var(--canvas)!important;
+  left:50%;right:auto;width:max-content;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,calc(100% + 56px)) scale(.94);
+  padding:7px 23px 7px 7px;font-size:23px;gap:13px;
+  border:2px solid var(--canvas)!important;
+  color:var(--canvas);background:var(--gold-surface);
+  box-shadow:0 6px 24px rgba(0,30,50,.26),0 0 0 3px #fff8e8;
 }
-body .floating-contact img{width:40px;height:40px}
-body .floating-contact.is-visible{transform:none}
-body .floating-contact.is-visible:hover{transform:translateY(-3px)}
-body .floating-contact:focus-visible{outline:3px solid var(--ocean-surface)}
+body .floating-contact img{width:54px;height:54px}
+body .floating-contact.is-visible{transform:translateX(-50%)}
+body .floating-contact.is-visible:hover{background:#ffdf6b;transform:translate(-50%,-2px)}
+body .floating-contact:focus-visible{outline:4px solid #367f9d;outline-offset:5px}
+.contact-direction{font-size:1.1em;line-height:1}
+.floating-contact[href="#contact"] .contact-direction{transform:rotate(135deg)}
 @media(max-width:760px){
-  body .floating-contact{font-size:14px;padding:4px 13px 4px 4px;gap:6px}
-  body .floating-contact img{width:32px;height:32px}
-  .contact-panel{padding-bottom:52px}
+  body .floating-contact{
+    bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:20px;gap:11px;padding:6px 20px 6px 6px;
+  }
+  body .floating-contact img{width:44px;height:44px}
+  .contact-panel{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
   .contact-panel>p{text-align:left}
   .hero-meta nav{justify-self:center}
 }
-
 .work-viewer .zoom-example{margin-left:auto;font-size:21px}
 .example-stage{overflow:auto;overscroll-behavior:contain}
 .example-stage img{cursor:zoom-in}

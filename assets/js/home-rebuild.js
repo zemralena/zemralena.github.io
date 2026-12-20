@@ -201,7 +201,8 @@
     canvas.append(enlarged);
     if (enlarged.tagName === 'VIDEO') enlarged.play().catch(() => {});
     const label = item.alt || item.getAttribute('aria-label');
-    caption.textContent = (group.length > 1 ? (current + 1) + ' / ' + group.length + '   ·   ' : '') + label;
+    const showCount = group.length > 1 && !item.closest('[data-series="photos"]');
+    caption.textContent = (showCount ? (current + 1) + ' / ' + group.length + '   ·   ' : '') + label;
     directions.forEach(button => { button.hidden = group.length < 2; });
   };
   directions.forEach(button => button.addEventListener('click', () => renderExample(current + Number(button.dataset.direction))));
@@ -234,7 +235,7 @@
       let slide = 0;
       if (items.length > 1) {
         const counter = button.querySelector('.sample-count');
-        const updateLabel = () => { counter.textContent = (slide + 1) + ' / ' + items.length; };
+        const updateLabel = () => { if (counter) counter.textContent = (slide + 1) + ' / ' + items.length; };
         updateLabel();
         let timer;
         const rotation = new IntersectionObserver(([entry]) => {
@@ -286,7 +287,8 @@
     if (rect.top < innerHeight || document.documentElement.scrollHeight - scrollY - innerHeight < 32) reachedEnd = true;
     const emailing = rect.bottom <= innerHeight;
     const aboveSkills = skills.getBoundingClientRect().top > innerHeight;
-    const visible = reachedEnd && (rect.bottom < innerHeight - 72 ||
+    const pillTop = innerHeight - shortcut.offsetHeight - parseFloat(getComputedStyle(shortcut).bottom);
+    const visible = reachedEnd && (rect.bottom < pillTop - 8 ||
       (aboveSkills && scrollY > innerHeight && innerWidth > 760));
     const destination = emailing ? email.href : '#contact';
     if (shortcut.classList.contains('is-visible') === visible &&
